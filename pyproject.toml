@@ -1,0 +1,36 @@
+[project]
+name = "scrapper"
+version = "1.0.0"
+description = "Reads the main text of many web pages and saves it as one clean text file."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Bichan Poudel" }]
+dependencies = [
+    "bottle>=0.13",
+    "pillow>=10",
+    "playwright>=1.50",
+    "pywebview>=5.4",
+]
+
+[project.scripts]
+scrapper = "scrapper.engine:main"
+
+[project.gui-scripts]
+scrapper-app = "scrapper.studio:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "scrapper"
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.0",
+    "pytest>=8",
+    "webtest>=3",
+]
